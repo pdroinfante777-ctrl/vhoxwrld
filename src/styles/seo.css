@@ -41,7 +41,6 @@
   content: "/";
 }
 
-.seo-page__kicker,
 .seo-section-heading > span,
 .key-takeaways > span,
 .article-toc > span,
@@ -51,12 +50,6 @@
   font-size: var(--type-label-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-}
-
-.seo-page__kicker {
-  grid-column: 1 / -1;
-  align-self: end;
-  margin-bottom: -3rem;
 }
 
 .seo-page__hero h1 {
@@ -198,10 +191,6 @@
 
 .responsive-table tr:last-child > * { border-bottom: 0; }
 
-.seo-faq__items {
-  border-top: 1px solid var(--line);
-}
-
 .seo-faq details { border-bottom: 1px solid var(--line); }
 
 .seo-faq summary {
@@ -279,16 +268,8 @@
 .manifesto-article section p { align-self: end; margin: 0; color: var(--color-silver); font-size: var(--type-body-sm); line-height: 1.8; }
 
 .product-page .breadcrumbs { margin-bottom: 2rem; }
-.product-readiness { margin-top: 2rem; color: rgba(241, 238, 231, 0.62); }
-.product-readiness table { min-width: 28rem; }
 
 .mobile-sticky-cta { display: none; }
-
-.vhox-menu-open .mobile-sticky-cta {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
 
 @media (max-width: 48rem) {
   .seo-page__hero {
@@ -298,8 +279,6 @@
     gap: 1.5rem;
     padding-top: calc(var(--header-height) + 1.5rem);
   }
-
-  .seo-page__kicker { margin: 3rem 0 0; }
   .seo-page__hero h1 { max-width: 100%; font-size: clamp(2.5rem, 11vw, 4.5rem); line-height: 0.88; overflow-wrap: anywhere; }
   .seo-page__intro { max-width: 100%; }
 

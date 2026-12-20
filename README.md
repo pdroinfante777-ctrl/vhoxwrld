@@ -5,8 +5,8 @@ Editorial React/Vite storefront foundation for [vhoxwrld.com](https://vhoxwrld.c
 ## Stack and deployment contract
 
 - React 19 + TypeScript + Vite 6
-- GSAP/ScrollTrigger and Lenis remain available for restrained editorial motion
-- Existing Three.js source and dependency are preserved for future approved work, but no WebGL or particle scene is mounted on the public homepage
+- Motion is plain CSS (no GSAP, Lenis or Three.js); the old WebGL, particle and editorial sections were removed in the December 2026 cleanup
+- `public/404.html`, `public/policies.html` and `public/terms.html` are standalone Spanish pages in the maison style (noindex)
 - Manrope Variable plus Cormorant Garamond Variable (normal and italic), limited to three Latin WOFF2 files
 - CSS variables and dedicated base, component, section and luxury-house layers
 - Node.js 20, `npm ci`, `npm run build`, output `dist`

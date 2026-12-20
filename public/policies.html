@@ -1,29 +1,75 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, follow" />
-    <meta name="description" content="Draft-status VHOX policies page. Approved privacy, shipping, returns and commerce information remains pending." />
+    <meta name="description" content="Políticas de privacidad, envíos, devoluciones y compras de VHOX. Contenido en revisión legal." />
+    <meta name="theme-color" content="#0a0a09" />
     <link rel="canonical" href="https://vhoxwrld.com/policies.html" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/cormorant-garamond-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Policies — VHOX</title>
+    <title>Políticas — VHOX</title>
     <style>
       @font-face { font-family: Manrope; src: url('/fonts/manrope-latin-variable.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
       @font-face { font-family: "Cormorant Garamond"; src: url('/fonts/cormorant-garamond-latin-variable.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
-      :root { color-scheme: dark; font-family: Manrope, sans-serif; } * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100svh; padding: clamp(1.5rem,5vw,5rem); background:#070706; color:#f1eee7; }
-      header, main { width:min(56rem,100%); margin:auto; } header { display:flex; justify-content:space-between; border-bottom:1px solid #333; padding-bottom:1.25rem; font-size:.7rem; letter-spacing:.15em; }
-      a { color:inherit; } main { padding-top:14vh; } h1 { margin:0 0 3rem; font-family:"Cormorant Garamond",serif; font-size:clamp(3.5rem,10vw,8rem); font-weight:450; letter-spacing:-.055em; line-height:.8; }
-      p { max-width:42rem; color:#aaa; line-height:1.7; } strong { color:#7cff00; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+      :root { color-scheme: dark; --night: #0a0a09; --ivory: #f2efe8; --mute: #9d988e; --line: rgba(242, 239, 232, 0.16); --x: clamp(1.25rem, 4vw, 4rem); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body { display: flex; flex-direction: column; min-height: 100svh; background: var(--night); color: var(--ivory); font-family: Manrope, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; }
+      .announce { display: grid; place-items: center; min-height: 2.25rem; padding: 0 var(--x); border-bottom: 1px solid var(--line); color: var(--mute); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; text-align: center; }
+      header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 4.5rem; padding: 0 var(--x); border-bottom: 1px solid var(--line); }
+      header .back { justify-self: start; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; }
+      header .back:hover, header .back:focus-visible { text-decoration: underline; text-underline-offset: .35em; }
+      .logo { display: block; width: 3rem; height: 3rem; }
+      .logo img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(.95); }
+      main { flex: 1; width: min(52rem, 100%); margin: 0 auto; padding: clamp(4rem, 14vh, 9rem) var(--x) 5rem; }
+      .kicker { margin: 0 0 1.5rem; color: var(--mute); font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; }
+      h1 { margin: 0 0 2.5rem; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 400; letter-spacing: -.03em; line-height: .95; }
+      p { max-width: 40rem; margin: 0 0 1.25rem; color: #c9c4ba; font-size: 1rem; line-height: 1.75; }
+      .status { display: inline-block; margin: 0 0 2rem; padding: .55rem 1rem; border: 1px solid var(--line); color: var(--ivory); font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; }
+      ul { margin: 0 0 2rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+      li { padding: 1rem 0; border-bottom: 1px solid var(--line); color: #c9c4ba; font-size: .95rem; }
+      .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.75rem; border: 1px solid var(--ivory); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; transition: background-color .3s ease, color .3s ease; }
+      .button--light { background: var(--ivory); color: #1b1b18; }
+      .button--light:hover, .button--light:focus-visible { background: transparent; color: var(--ivory); }
+      .button--ghost:hover, .button--ghost:focus-visible { background: rgba(242, 239, 232, .08); }
+      a:focus-visible { outline: 1px solid var(--ivory); outline-offset: 4px; }
+      footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 2rem var(--x); border-top: 1px solid var(--line); color: var(--mute); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; }
+      footer a { text-decoration: none; }
+      footer nav { display: flex; gap: 1.5rem; }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
   </head>
   <body>
-    <header><a href="/">VHOX</a><span>POLICIES / DRAFT STATUS</span></header>
-    <main><h1>POLICIES.</h1><p><strong>Content pending legal approval.</strong></p><p>This route is reserved for VHOX privacy, shipping, returns and commerce policies. It intentionally contains no invented legal terms. Approved copy must be supplied before commerce activation.</p><p>Questions: <a href="mailto:contact@vhoxwrld.com">contact@vhoxwrld.com</a></p></main>
+    <div class="announce">VHOX · Drop 001 Signal</div>
+    <header>
+      <a class="back" href="/">Inicio</a>
+      <a class="logo" href="/" aria-label="VHOX, ir al inicio"><img src="/brand/vhox-logo-source.png" alt="" width="48" height="48" /></a>
+      <span></span>
+    </header>
+    <main>
+      <p class="kicker">Políticas</p>
+      <h1>Políticas de VHOX.</h1>
+      <p class="status">En revisión legal</p>
+      <p>Esta página tendrá las políticas oficiales de VHOX. Todavía no publicamos texto legal porque aún no está aprobado, y no queremos inventar condiciones.</p>
+      <ul>
+        <li>Privacidad y datos personales</li>
+        <li>Envíos y tiempos de entrega</li>
+        <li>Cambios y devoluciones</li>
+        <li>Pagos y compras</li>
+      </ul>
+      <p>Mientras tanto, cualquier pregunta la respondemos en <a href="mailto:contact@vhoxwrld.com">contact@vhoxwrld.com</a>.</p>
+      <div class="actions"><a class="button button--light" href="/">Volver al inicio</a></div>
+    </main>
+    <footer>
+      <span>© VHOX</span>
+      <nav aria-label="Legal"><a href="/policies.html">Políticas</a><a href="/terms.html">Términos</a><a href="mailto:contact@vhoxwrld.com">contact@vhoxwrld.com</a></nav>
+    </footer>
   </body>
 </html>
