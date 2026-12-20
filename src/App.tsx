@@ -9,8 +9,10 @@ import {
   MaisonNextSteps,
   MaisonPieces,
   MaisonPremium,
+  MaisonPresents,
   MaisonSectionTabs,
 } from './sections/MaisonHome'
+import { useScrollReveal } from './hooks/useScrollReveal'
 import { InnerCircle } from './sections/InnerCircle'
 import { CartPage } from './pages/CartPage'
 import { ProductPage } from './pages/ProductPage'
@@ -124,9 +126,11 @@ function App() {
 }
 
 function HomePage() {
+  useScrollReveal()
   return (
     <div className="mx">
       <MaisonHero />
+      <MaisonPresents />
       <MaisonSectionTabs />
       <MaisonFigures />
       <MaisonPieces />
