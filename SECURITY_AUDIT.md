@@ -132,3 +132,20 @@ The August findings above are a historical baseline. A fresh clean install on **
 Vite remains 6.4.3. No force or dependency overrides were used. The eight Hostinger alert versions in the table above remain as recorded and were rechecked with npm ls. The exact Hostinger runtime still requires its deployment log; local validation does not establish that remote fact.
 
 Final clean npm ci, typecheck, ESLint, 38 tests and build passed under Node 20.20.2 / npm 10.9.2. Full npm audit and production-only audit both report **0 vulnerabilities**. Production JS remains 477.55 kB (154.22 kB gzip); build emits no source maps. Stop local Vite processes before npm ci on Windows to avoid locking esbuild.exe.
+
+## December 2026 dependency alerts
+
+Hostinger's scan of the deployed app on 2026-12-20 reported 27 advisories across 261 packages. `npm audit` on `main` (b4d8f0e) grouped them as 14 vulnerable packages: 2 critical, 2 high and 10 moderate. All were development tools; `npm audit --omit=dev` was already clean.
+
+| Package | Severity | Before | After |
+| --- | --- | --- | --- |
+| vite | critical | 6.4.3 | 6.4.6 |
+| cross-spawn | critical | 7.0.6 | 7.1.2 |
+| source-map-js | high | 1.2.1 | 1.3.0 |
+| brace-expansion | high | 1.1.18 / 5.0.9 | 1.1.22 / 5.1.6 |
+| vitest and @vitest/* | moderate | 4.1.11 | 4.1.12 |
+| typescript-eslint and @typescript-eslint/* | moderate | 8.68.0 | 8.76.0 |
+| minimatch (under typescript-estree) | moderate | 10.2.6 | 11.0.19 |
+| semver | moderate | 6.3.1 / 7.8.5 | 6.3.2 / 7.8.6 |
+
+Only development packages changed; React, React DOM, GSAP, Lenis and Three.js keep their locked versions. `npm audit` and `npm audit --omit=dev` both report 0 vulnerabilities, and `npm ci`, typecheck, lint, 38 tests and the build pass under npm 10. The lockfile was updated with npm 11 because `npm audit fix` in npm 10.9.9 stops with an internal error on this tree.
