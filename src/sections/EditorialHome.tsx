@@ -27,8 +27,8 @@ export function EditorialStory() {
     <section id="chromatic-black" className="editorial-story" aria-labelledby="chromatic-title">
       <header><h2 id="chromatic-title">{copy.studyTitle}</h2><p>{copy.studyDescription}</p></header>
       <div id="chromatic-studies" className="editorial-story__images">
-        <figure className="editorial-story__lead"><img src="/chromatic-black/vhox-midnight-violet-tee.jpeg" width="1448" height="1086" alt={chromaticBlackCopy[locale].collectionAlt[2]} loading="lazy" decoding="async" /><figcaption>Midnight Violet <span>{t('product.campaignStudy')}</span></figcaption></figure>
-        <figure className="editorial-story__inset"><img src="/chromatic-black/vhox-burnt-earth-tee.jpeg" width="1122" height="1402" alt={chromaticBlackCopy[locale].collectionAlt[1]} loading="lazy" decoding="async" /><figcaption>Burnt Earth <span>{t('product.campaignStudy')}</span></figcaption></figure>
+        <figure className="editorial-story__lead"><img src="/chromatic-black/vhox-midnight-violet-tee.webp" width="1448" height="1086" alt={chromaticBlackCopy[locale].collectionAlt[2]} loading="lazy" decoding="async" /><figcaption>Midnight Violet <span>{t('product.campaignStudy')}</span></figcaption></figure>
+        <figure className="editorial-story__inset"><img src="/chromatic-black/vhox-burnt-earth-tee.webp" width="1122" height="1402" alt={chromaticBlackCopy[locale].collectionAlt[1]} loading="lazy" decoding="async" /><figcaption>Burnt Earth <span>{t('product.campaignStudy')}</span></figcaption></figure>
       </div>
     </section>
   )
@@ -39,7 +39,7 @@ export function EditorialDetail() {
   const copy = editorialCopy[locale]
   return (
     <section id="signature" className="editorial-detail" aria-labelledby="detail-title">
-      <figure><img src="/chromatic-black/vhox-purple-detail.jpeg" width="1448" height="1086" alt={chromaticBlackCopy[locale].detailAlt} loading="lazy" decoding="async" /><figcaption>{copy.detailNote}</figcaption></figure>
+      <figure><img src="/chromatic-black/vhox-purple-detail.webp" width="1448" height="1086" alt={chromaticBlackCopy[locale].detailAlt} loading="lazy" decoding="async" /><figcaption>{copy.detailNote}</figcaption></figure>
       <div><h2 id="detail-title">{copy.detailTitle}</h2><p>{copy.detailDescription}</p><a className="editorial-link" href="/collections/">{copy.explore}<ArrowIcon /></a></div>
     </section>
   )

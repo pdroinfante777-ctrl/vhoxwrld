@@ -14,7 +14,7 @@ export function Hero() {
         <a className="editorial-link" href="/collections/">{copy.heroPrimary}<ArrowIcon /></a>
       </div>
       <figure className="editorial-hero__figure">
-        <img src="/chromatic-black/vhox-campaign-brutalist.jpeg" width="1122" height="1402" alt={copy.heroAlt} fetchPriority="high" decoding="async" />
+        <img src="/chromatic-black/vhox-campaign-brutalist.webp" width="1122" height="1402" alt={copy.heroAlt} fetchPriority="high" decoding="async" />
         <figcaption><span>VHOX / Chromatic Black</span><span>{t('product.campaignStudy')}</span></figcaption>
       </figure>
     </section>

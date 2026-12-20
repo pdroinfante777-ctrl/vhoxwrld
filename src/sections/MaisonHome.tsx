@@ -26,8 +26,8 @@ export function MaisonHero() {
   return (
     <section id="overview" className="mx-hero" aria-labelledby="hero-title">
       <picture className="mx-hero__media">
-        <source media="(min-width: 900px)" srcSet="/chromatic-black/vhox-drop-001-family.jpeg" width="1448" height="1086" />
-        <img src="/chromatic-black/vhox-campaign-brutalist.jpeg" width="1122" height="1402" alt={alt} fetchPriority="high" decoding="async" />
+        <source media="(min-width: 900px)" srcSet="/chromatic-black/vhox-drop-001-family.webp" width="1448" height="1086" />
+        <img src="/chromatic-black/vhox-campaign-brutalist.webp" width="1122" height="1402" alt={alt} fetchPriority="high" decoding="async" />
       </picture>
       <div className="mx-hero__shade" aria-hidden="true" />
       <div className="mx-hero__content">
@@ -174,9 +174,9 @@ export function MaisonPieces() {
 }
 
 const toneImages = [
-  { src: '/chromatic-black/vhox-black-cherry-tee.jpeg', width: 1122, height: 1402 },
-  { src: '/chromatic-black/vhox-burnt-earth-tee.jpeg', width: 1122, height: 1402 },
-  { src: '/chromatic-black/vhox-midnight-violet-tee.jpeg', width: 1448, height: 1086 },
+  { src: '/chromatic-black/vhox-black-cherry-tee.webp', width: 1122, height: 1402 },
+  { src: '/chromatic-black/vhox-burnt-earth-tee.webp', width: 1122, height: 1402 },
+  { src: '/chromatic-black/vhox-midnight-violet-tee.webp', width: 1448, height: 1086 },
 ]
 
 export function MaisonChromatic() {
@@ -185,7 +185,7 @@ export function MaisonChromatic() {
   return (
     <section id="chromatic-black" className="mx-chromatic" aria-labelledby="chromatic-title">
       <figure className="mx-chromatic__lead">
-        <img src="/chromatic-black/vhox-purple-detail.jpeg" width="1448" height="1086" alt={chromatic.detailAlt} loading="lazy" decoding="async" />
+        <img src="/chromatic-black/vhox-purple-detail.webp" width="1448" height="1086" alt={chromatic.detailAlt} loading="lazy" decoding="async" />
       </figure>
       <div className="mx-chromatic__copy">
         <h2 id="chromatic-title">{copy.chromaticTitle[locale]}</h2>

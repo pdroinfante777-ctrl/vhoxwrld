@@ -3,6 +3,7 @@ node_modules/
 
 # production output
 dist/
+.ssr/
 
 # local environment files
 .env
