@@ -149,3 +149,13 @@ Hostinger's scan of the deployed app on 2026-12-20 reported 27 advisories across
 | semver | moderate | 6.3.1 / 7.8.5 | 6.3.2 / 7.8.6 |
 
 Only development packages changed; React, React DOM, GSAP, Lenis and Three.js keep their locked versions. `npm audit` and `npm audit --omit=dev` both report 0 vulnerabilities, and `npm ci`, typecheck, lint, 38 tests and the build pass under npm 10. The lockfile was updated with npm 11 because `npm audit fix` in npm 10.9.9 stops with an internal error on this tree.
+
+### Follow-up after the 2026-12-19 22:22 (Chicago) Hostinger scan
+
+Hostinger's scanner still listed five advisories that `npm audit` does not report:
+
+| Package | Advisory | Before | After | Note |
+| --- | --- | --- | --- | --- |
+| js-yaml | GHSA-2xrw-5p2q-h55j (high) | 4.3.2 | 4.3.3 | Pulled in by ESLint; pinned with an `overrides` entry. |
+| flatted | GHSA-362p-2g6x-jgj9, GHSA-2pmx-fqfh-7m9p (high), GHSA-rpvg-j7px-h4mj | 3.4.2 | 3.6.1 | Pulled in by ESLint's cache; pinned with an `overrides` entry. |
+| esbuild | GHSA-gv7w-rqvm-qjhr | 0.25.12 | 0.25.12 | Withdrawn advisory, so not a real vulnerability. Vite 6 only accepts esbuild 0.25; moving past it means upgrading to Vite 7. |
