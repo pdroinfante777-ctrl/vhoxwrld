@@ -28,6 +28,11 @@
 }
 
 html { scroll-padding-top: calc(var(--header-height) + 3.5rem); }
+
+/* Visitors whose language differs from the prerendered one wait for their own
+   render instead of seeing the wrong language first (see index.html). */
+.vhox-relocalize #root { visibility: hidden; animation: mx-reveal 0s linear 2.5s forwards; }
+@keyframes mx-reveal { to { visibility: visible; } }
 body { background: var(--mx-night); }
 
 /* ---------- Shared pieces ---------- */
@@ -434,4 +439,34 @@ body { background: var(--mx-night); }
   .mx-hero__scroll span,
   .mx-pieces__media img { animation: none; }
   .mx-garments__track { scroll-behavior: auto; }
+}
+
+/* ---------- Inner pages in the maison voice ---------- */
+/* Collection, piece, Journal, manifesto, bag and 404 keep their layouts and
+   take the same title type and controls as the home page. */
+.site-shell:not(.site-shell--home) main h1 {
+  font-family: var(--mx-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.02;
+}
+.site-shell:not(.site-shell--home) main h2:not(.sr-only) {
+  font-family: var(--mx-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.site-shell:not(.site-shell--home) main .button {
+  min-height: 48px;
+  padding: 0.9rem 1.6rem;
+  font-family: var(--mx-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.site-shell .product-page h1,
+.site-shell .product-page .product-title {
+  font-family: var(--mx-sans);
+  font-weight: 300;
+  letter-spacing: 0.04em;
 }

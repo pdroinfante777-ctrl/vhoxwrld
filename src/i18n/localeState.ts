@@ -15,3 +15,15 @@ export function resolveInitialLocale(
 ): Locale {
   return isLocale(storedLocale) ? storedLocale : detectLocale(languages)
 }
+
+export const localeStorageKey = 'vhox-locale-v1'
+
+// The locale a browser will start in: a saved choice first, then the
+// browser languages. Shared by the provider and by hydration in main.tsx.
+export function readInitialLocale(): Locale {
+  try {
+    return resolveInitialLocale(localStorage.getItem(localeStorageKey), navigator.languages)
+  } catch {
+    return detectLocale(typeof navigator === 'undefined' ? [] : navigator.languages)
+  }
+}

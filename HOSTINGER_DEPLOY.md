@@ -11,7 +11,7 @@ This is a flat Vite project. `package.json`, `package-lock.json`, `index.html` a
 | Framework | Vite / React |
 | Node.js | `20.x` |
 | Install | `npm ci` |
-| Build | `npm run build` |
+| Build | `npm run build` (includes the server render used to prerender each route) |
 | Output | `dist` |
 | Server entry | None; static frontend |
 

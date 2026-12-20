@@ -14,15 +14,15 @@ const palette = [
 ]
 
 const studyMedia = [
-  { src: '/chromatic-black/vhox-black-cherry-tee.jpeg', width: 1122, height: 1402 },
-  { src: '/chromatic-black/vhox-burnt-earth-tee.jpeg', width: 1122, height: 1402 },
-  { src: '/chromatic-black/vhox-midnight-violet-tee.jpeg', width: 1448, height: 1086 },
+  { src: '/chromatic-black/vhox-black-cherry-tee.webp', width: 1122, height: 1402 },
+  { src: '/chromatic-black/vhox-burnt-earth-tee.webp', width: 1122, height: 1402 },
+  { src: '/chromatic-black/vhox-midnight-violet-tee.webp', width: 1448, height: 1086 },
 ]
 
 const collectionMedia = [
-  { src: '/chromatic-black/vhox-textured-black-tee.jpeg', width: 1448, height: 1086 },
-  { src: '/chromatic-black/vhox-black-cherry-tee.jpeg', width: 1122, height: 1402 },
-  { src: '/chromatic-black/vhox-midnight-violet-tee.jpeg', width: 1448, height: 1086 },
+  { src: '/chromatic-black/vhox-textured-black-tee.webp', width: 1448, height: 1086 },
+  { src: '/chromatic-black/vhox-black-cherry-tee.webp', width: 1122, height: 1402 },
+  { src: '/chromatic-black/vhox-midnight-violet-tee.webp', width: 1448, height: 1086 },
 ]
 
 export function ChromaticStory() {
@@ -102,7 +102,7 @@ export function ChromaticDetail() {
     <section id="signature" className="chromatic-detail" aria-labelledby="chromatic-detail-title">
       <figure className="chromatic-detail__media">
         <img
-          src="/chromatic-black/vhox-purple-detail.jpeg"
+          src="/chromatic-black/vhox-purple-detail.webp"
           width="1448"
           height="1086"
           alt={copy.detailAlt}
@@ -174,7 +174,7 @@ export function ChromaticCampaign() {
   return (
     <section id="campaign" className="chromatic-campaign" aria-labelledby="chromatic-campaign-title">
       <img
-        src="/chromatic-black/vhox-drop-001-family.jpeg"
+        src="/chromatic-black/vhox-drop-001-family.webp"
         width="1448"
         height="1086"
         alt={copy.campaignAlt}

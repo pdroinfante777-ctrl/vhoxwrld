@@ -105,4 +105,13 @@ Supported routes:
 
 See [SEO_AUDIT.md](./SEO_AUDIT.md), [ASSET_GUIDE.md](./ASSET_GUIDE.md), [AUDIT_VHOX.md](./AUDIT_VHOX.md) and [HOSTINGER_DEPLOY.md](./HOSTINGER_DEPLOY.md).
 
+## Maison layout and prerendering (December 2026)
+
+- `src/components/MaisonHeader.tsx` and `MaisonFooter.tsx` frame every page; `src/sections/MaisonHome.tsx` holds the home sections; copy lives in `src/data/maison.ts` (ES, EN, PT, FR); styles in `src/styles/maison.css`.
+- `npm run build` also builds `src/entry-server.tsx` into `.ssr/` and `scripts/prerender-seo.mjs` writes each route's real HTML into `dist/**/index.html`, in English. Visitors who start in English hydrate that markup; others get a fresh render in their language, and the inline `vhox-locale-gate` script keeps the English markup hidden from them until it is ready. Its CSP hash is added to `dist/.htaccess` at build time.
+- Campaign images are served as WebP; the JPEG originals stay in `public/chromatic-black/`. Social cards use `vhox-og-chromatic.jpg`.
+- `public/.htaccess` sets long caching for hashed JS and CSS, a month for fonts and images, `no-cache` for HTML, and compression for text files.
+
+Still needed from the owner before selling: approved photos per piece, price and currency, sizes and colours, composition, fabric weight, fit, care, shipping and returns, the store or checkout destination (`VITE_SHOP_URL`), the waitlist provider (`VITE_WAITLIST_URL`), official social profiles, the GA4 ID and approved policy and terms text.
+
 Current continuation evidence and PR review order: [VALIDATION_SIGNAL.md](./VALIDATION_SIGNAL.md). Node 20.20.2 / npm 10.9.2 clean installation, typecheck, lint, 38 tests, production build and both dependency audits passed on 2026-09-09. This does not constitute a production deployment or confirmation of Hostinger's actual runtime.

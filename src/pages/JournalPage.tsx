@@ -33,7 +33,7 @@ export function JournalPage() {
           {journalEntries.map((entry, index) => (
             <article className={`journal-card journal-card--${entry.id}`} key={entry.id}>
               <a href={paths[index]}>
-                <div className="journal-card__visual" aria-hidden="true"><span />{entry.id === 'origin' && <img src="/chromatic-black/vhox-purple-detail.jpeg" alt="" loading="lazy" decoding="async" />}</div>
+                <div className="journal-card__visual" aria-hidden="true"><span />{entry.id === 'origin' && <img src="/chromatic-black/vhox-purple-detail.webp" alt="" loading="lazy" decoding="async" />}</div>
                 <div className="journal-card__meta"><h3>{t(entry.titleKey)}</h3><p>{t(entry.copyKey)}</p><b>{t('journal.read')} <ArrowIcon /></b></div>
               </a>
             </article>

@@ -71,7 +71,7 @@ export const products: Product[] = [
     media: [
       {
         type: 'image',
-        src: '/chromatic-black/vhox-textured-black-tee.jpeg',
+        src: '/chromatic-black/vhox-textured-black-tee.webp',
         alt: 'Campaign study associated with SIGNAL CORE TEE; final product correspondence is unconfirmed',
         usage: 'campaign-study',
         approvedForCommerce: false,
@@ -79,7 +79,7 @@ export const products: Product[] = [
       },
       {
         type: 'image',
-        src: '/chromatic-black/vhox-purple-detail.jpeg',
+        src: '/chromatic-black/vhox-purple-detail.webp',
         alt: 'Detail campaign study associated with SIGNAL CORE TEE; final product correspondence is unconfirmed',
         usage: 'campaign-study',
         approvedForCommerce: false,
@@ -87,8 +87,8 @@ export const products: Product[] = [
       },
     ],
     thumbnails: [
-      '/chromatic-black/vhox-textured-black-tee.jpeg',
-      '/chromatic-black/vhox-purple-detail.jpeg',
+      '/chromatic-black/vhox-textured-black-tee.webp',
+      '/chromatic-black/vhox-purple-detail.webp',
     ],
     sizes: [],
     colors: [],
@@ -126,7 +126,7 @@ export const products: Product[] = [
     media: [
       {
         type: 'image',
-        src: '/chromatic-black/vhox-black-cherry-tee.jpeg',
+        src: '/chromatic-black/vhox-black-cherry-tee.webp',
         alt: 'Campaign study associated with NIGHT BLOOM TEE; final product correspondence is unconfirmed',
         usage: 'campaign-study',
         approvedForCommerce: false,
@@ -134,7 +134,7 @@ export const products: Product[] = [
       },
       {
         type: 'image',
-        src: '/chromatic-black/vhox-burnt-earth-tee.jpeg',
+        src: '/chromatic-black/vhox-burnt-earth-tee.webp',
         alt: 'Alternate campaign study associated with NIGHT BLOOM TEE; final product correspondence is unconfirmed',
         usage: 'campaign-study',
         approvedForCommerce: false,
@@ -142,8 +142,8 @@ export const products: Product[] = [
       },
     ],
     thumbnails: [
-      '/chromatic-black/vhox-black-cherry-tee.jpeg',
-      '/chromatic-black/vhox-burnt-earth-tee.jpeg',
+      '/chromatic-black/vhox-black-cherry-tee.webp',
+      '/chromatic-black/vhox-burnt-earth-tee.webp',
     ],
     sizes: [],
     colors: [],
@@ -181,7 +181,7 @@ export const products: Product[] = [
     media: [
       {
         type: 'image',
-        src: '/chromatic-black/vhox-midnight-violet-tee.jpeg',
+        src: '/chromatic-black/vhox-midnight-violet-tee.webp',
         alt: 'Campaign study associated with CRYSTAL SIGNAL TEE; final product correspondence is unconfirmed',
         usage: 'campaign-study',
         approvedForCommerce: false,
@@ -189,7 +189,7 @@ export const products: Product[] = [
       },
       {
         type: 'image',
-        src: '/chromatic-black/vhox-drop-001-family.jpeg',
+        src: '/chromatic-black/vhox-drop-001-family.webp',
         alt: 'Collection campaign study associated with CRYSTAL SIGNAL TEE; final product correspondence is unconfirmed',
         usage: 'campaign-study',
         approvedForCommerce: false,
@@ -197,8 +197,8 @@ export const products: Product[] = [
       },
     ],
     thumbnails: [
-      '/chromatic-black/vhox-midnight-violet-tee.jpeg',
-      '/chromatic-black/vhox-drop-001-family.jpeg',
+      '/chromatic-black/vhox-midnight-violet-tee.webp',
+      '/chromatic-black/vhox-drop-001-family.webp',
     ],
     sizes: [],
     colors: [],

@@ -73,6 +73,10 @@ function App() {
   useAnalyticsPage(analyticsPath, analyticsTitle)
 
   useEffect(() => {
+    document.documentElement.classList.remove('vhox-relocalize')
+  }, [])
+
+  useEffect(() => {
     if (route.type === 'home') {
       applyPageMetadata({ ...copy.home, path: '/', robots: 'index, follow', locale })
       return
