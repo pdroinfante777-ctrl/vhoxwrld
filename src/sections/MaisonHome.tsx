@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowIcon } from '../components/ArrowIcon'
 import { chromaticBlackCopy } from '../data/chromaticBlack'
 import { garmentCopy, garmentStories, premiumImages, type GarmentImage } from '../data/garmentEditorials'
-import { maisonCopy, maisonSections } from '../data/maison'
+import { maisonCopy, maisonSections, nextStepImages, stageCopy, stageSlides } from '../data/maison'
 import { productDescription, productPath, products } from '../data/products'
 import { useLocale } from '../i18n/useLocale'
 
@@ -20,30 +20,135 @@ function garmentSources(image: GarmentImage) {
   }
 }
 
+const stageInterval = 7000
+
 export function MaisonHero() {
   const { locale } = useLocale()
   const alt = chromaticBlackCopy[locale].heroAlt
+  const [active, setActive] = useState(0)
+  const [playing, setPlaying] = useState(true)
+  const [held, setHeld] = useState(false)
+  const total = stageSlides.length
+  const running = playing && !held
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false)
+  }, [])
+
+  useEffect(() => {
+    if (!running) return
+    const timer = window.setTimeout(() => setActive(current => (current + 1) % total), stageInterval)
+    return () => window.clearTimeout(timer)
+  }, [running, active, total])
+
+  useEffect(() => {
+    const onVisibility = () => setHeld(document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
+
+  const go = (index: number) => setActive((index + total) % total)
+
   return (
-    <section id="overview" className="mx-hero" aria-labelledby="hero-title">
-      <picture className="mx-hero__media">
-        <source media="(min-width: 900px)" srcSet="/chromatic-black/vhox-drop-001-family.webp" width="1448" height="1086" />
-        <img src="/chromatic-black/vhox-campaign-brutalist.webp" width="1122" height="1402" alt={alt} fetchPriority="high" decoding="async" />
-      </picture>
-      <div className="mx-hero__shade" aria-hidden="true" />
-      <div className="mx-hero__content">
-        <p className="mx-hero__status">{copy.heroStatus[locale]}</p>
-        <h1 id="hero-title" className="mx-hero__title">
-          <span>{copy.heroTitle[locale]}</span>
-          <span>{copy.heroTitleTwo[locale]}</span>
-        </h1>
-        <p className="mx-hero__support">{copy.heroSupport[locale]}</p>
-        <div className="mx-hero__actions">
-          <a className="mx-button mx-button--light" href="/collections/">{copy.heroPrimary[locale]}</a>
-          <a className="mx-button mx-button--ghost" href="#inner-circle">{copy.heroSecondary[locale]}</a>
+    <section
+      id="overview"
+      className={`mx-hero mx-stage${running ? '' : ' mx-stage--paused'}`}
+      aria-labelledby="hero-title"
+      aria-roledescription="carrusel"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false) }}
+    >
+      {stageSlides.map((slide, index) => {
+        const current = index === active
+        const first = index === 0
+        return (
+          <div
+            key={slide.id}
+            className={`mx-stage__slide${current ? ' is-active' : ''}`}
+            role="group"
+            aria-roledescription="diapositiva"
+            aria-label={`${stageCopy.slide[locale]} ${index + 1} ${stageCopy.of[locale]} ${total}`}
+            aria-hidden={current ? undefined : true}
+            inert={current ? undefined : true}
+          >
+            <picture className="mx-hero__media">
+              <source media="(min-width: 900px)" srcSet={slide.desktop.src} width={slide.desktop.width} height={slide.desktop.height} />
+              <img
+                src={slide.mobile.src}
+                width={slide.mobile.width}
+                height={slide.mobile.height}
+                alt={first ? alt : ''}
+                style={{ objectPosition: slide.position }}
+                fetchPriority={first ? 'high' : undefined}
+                loading={first ? undefined : 'lazy'}
+                decoding="async"
+              />
+            </picture>
+            <div className="mx-hero__shade" aria-hidden="true" />
+            <div className="mx-hero__content">
+              <p className="mx-hero__status">{slide.eyebrow[locale]}</p>
+              {first ? (
+                <h1 id="hero-title" className="mx-hero__title">
+                  <span>{copy.heroTitle[locale]}</span>
+                  <span>{copy.heroTitleTwo[locale]}</span>
+                </h1>
+              ) : (
+                <p className="mx-hero__title"><span>{slide.title[locale]}</span></p>
+              )}
+              <p className="mx-hero__support">{slide.support[locale]}</p>
+              <div className="mx-hero__actions">
+                <a className="mx-cta" href={slide.href}>{slide.cta[locale]}</a>
+                {first && <a className="mx-cta mx-cta--quiet" href="#inner-circle">{copy.heroSecondary[locale]}</a>}
+              </div>
+            </div>
+          </div>
+        )
+      })}
+
+      <div className="mx-stage__controls">
+        <span className="mx-stage__count" aria-live={running ? 'off' : 'polite'}>
+          {String(active + 1).padStart(2, '0')} <i aria-hidden="true">/</i> {String(total).padStart(2, '0')}
+        </span>
+        <ol className="mx-stage__dots">
+          {stageSlides.map((slide, index) => (
+            <li key={slide.id}>
+              <button
+                type="button"
+                className={index === active ? 'is-active' : undefined}
+                aria-current={index === active ? 'true' : undefined}
+                aria-label={`${stageCopy.slide[locale]} ${index + 1} ${stageCopy.of[locale]} ${total}`}
+                onClick={() => go(index)}
+              >
+                <span key={index === active ? `run-${active}` : 'idle'} />
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="mx-stage__buttons">
+          <button type="button" onClick={() => go(active - 1)} aria-label={copy.previous[locale]}>←</button>
+          <button type="button" onClick={() => setPlaying(current => !current)} aria-label={playing ? stageCopy.pause[locale] : stageCopy.play[locale]}>
+            <span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>
+          </button>
+          <button type="button" onClick={() => go(active + 1)} aria-label={copy.next[locale]}>→</button>
         </div>
       </div>
-      <p className="mx-hero__caption" aria-hidden="true">{copy.heroCaption[locale]}</p>
-      <a className="mx-hero__scroll" href="#figures">{copy.scroll[locale]}<span aria-hidden="true" /></a>
+    </section>
+  )
+}
+
+export function MaisonPresents() {
+  const { locale } = useLocale()
+  return (
+    <section id="presents" className="mx-presents" aria-labelledby="presents-title">
+      <div className="mx-presents__silk" aria-hidden="true" />
+      <div className="mx-presents__inner">
+        <p className="mx-presents__eyebrow">{stageCopy.presentsEyebrow[locale]}</p>
+        <h2 id="presents-title">{stageCopy.presentsTitle[locale]}</h2>
+        <p>{stageCopy.presentsCopy[locale]}</p>
+        <a className="mx-cta" href="#pieces">{stageCopy.presentsCta[locale]}</a>
+      </div>
     </section>
   )
 }
@@ -308,8 +413,14 @@ export function MaisonNextSteps() {
     <nav className="mx-next" aria-labelledby="mx-next-title">
       <h2 id="mx-next-title">{copy.nextTitle[locale]}</h2>
       <ul>
-        {copy.nextSteps.map(step => (
-          <li key={step.href}><a href={step.href}>{step.label[locale]}<ArrowIcon /></a></li>
+        {copy.nextSteps.map((step, index) => (
+          <li key={step.href}>
+            <a href={step.href}>
+              <span className="mx-next__media"><img src={nextStepImages[index]} alt="" loading="lazy" decoding="async" /></span>
+              <span className="mx-next__label">{step.label[locale]}</span>
+              <span className="mx-next__more">{stageCopy.discover[locale]}<ArrowIcon /></span>
+            </a>
+          </li>
         ))}
       </ul>
     </nav>

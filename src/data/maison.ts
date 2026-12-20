@@ -94,7 +94,7 @@ export const maisonCopy = {
 
   premiumLink: text('Descubrir Premium', 'Discover Premium', 'Descobrir Premium', 'Découvrir Premium'),
 
-  nextTitle: text('Siguientes pasos', 'Next steps', 'Próximos passos', 'Prochaines étapes'),
+  nextTitle: text('Sigue explorando', 'Keep exploring', 'Continue explorando', 'Continuer l’exploration'),
   nextSteps: [
     { href: '/collections/', label: text('Explorar la colección', 'Explore the collection', 'Explorar a coleção', 'Explorer la collection') },
     { href: '#inner-circle', label: text('Unirme al Inner Circle', 'Join the Inner Circle', 'Entrar no Inner Circle', 'Rejoindre l’Inner Circle') },
@@ -125,3 +125,90 @@ export const maisonSections = [
   { id: 'premium', key: 'tabPremium' },
   { id: 'inner-circle', key: 'tabInner' },
 ] as const
+
+// Full-screen campaign stage at the top of the home page: a slow cross-fade
+// between three campaign images, one title and one call to action each.
+// The first slide keeps the page's h1 and the preloaded hero images.
+export type StageSlide = {
+  id: string
+  desktop: { src: string; width: number; height: number }
+  mobile: { src: string; width: number; height: number }
+  position: string
+  eyebrow: Localized
+  title: Localized
+  support: Localized
+  cta: Localized
+  href: string
+}
+
+export const stageCopy = {
+  label: text('Campaña VHOX', 'VHOX campaign', 'Campanha VHOX', 'Campagne VHOX'),
+  slide: text('Imagen', 'Slide', 'Imagem', 'Image'),
+  of: text('de', 'of', 'de', 'sur'),
+  pause: text('Pausar', 'Pause', 'Pausar', 'Pause'),
+  play: text('Reproducir', 'Play', 'Reproduzir', 'Lecture'),
+  discover: text('Descubrir', 'Discover', 'Descobrir', 'Découvrir'),
+  presentsEyebrow: text('VHOX presenta', 'VHOX presents', 'VHOX apresenta', 'VHOX présente'),
+  presentsTitle: text('El negro, en movimiento.', 'Black, in motion.', 'O preto, em movimento.', 'Le noir, en mouvement.'),
+  presentsCopy: text(
+    'Una casa de streetwear que trabaja un solo color hasta que revela otros. DROP 001: SIGNAL es el primer capítulo.',
+    'A streetwear house that works one colour until it reveals others. DROP 001: SIGNAL is the first chapter.',
+    'Uma casa de streetwear que trabalha uma só cor até revelar outras. DROP 001: SIGNAL é o primeiro capítulo.',
+    'Une maison de streetwear qui travaille une seule couleur jusqu’à en révéler d’autres. DROP 001 : SIGNAL en est le premier chapitre.',
+  ),
+  presentsCta: text('Ver las piezas', 'See the pieces', 'Ver as peças', 'Voir les pièces'),
+}
+
+export const stageSlides: StageSlide[] = [
+  {
+    id: 'signal',
+    desktop: { src: '/chromatic-black/vhox-drop-001-family.webp', width: 1448, height: 1086 },
+    mobile: { src: '/chromatic-black/vhox-campaign-brutalist.webp', width: 1122, height: 1402 },
+    position: '50% 30%',
+    eyebrow: maisonCopy.heroStatus,
+    title: maisonCopy.heroTitle,
+    support: maisonCopy.heroSupport,
+    cta: maisonCopy.heroPrimary,
+    href: '/collections/',
+  },
+  {
+    id: 'violet',
+    desktop: { src: '/chromatic-black/vhox-midnight-violet-tee.webp', width: 1448, height: 1086 },
+    mobile: { src: '/chromatic-black/vhox-midnight-violet-tee.webp', width: 1448, height: 1086 },
+    position: '50% 40%',
+    eyebrow: text('Chromatic Black', 'Chromatic Black', 'Chromatic Black', 'Chromatic Black'),
+    title: text('Violeta de medianoche.', 'Midnight violet.', 'Violeta da meia-noite.', 'Violet de minuit.'),
+    support: text(
+      'Un negro que guarda un violeta profundo. Se nota cuando la luz lo toca.',
+      'A black that holds a deep violet. You see it when the light reaches it.',
+      'Um preto que guarda um violeta profundo. Aparece quando a luz o toca.',
+      'Un noir qui garde un violet profond. On le voit quand la lumière le touche.',
+    ),
+    cta: text('Descubrir el color', 'Discover the colour', 'Descobrir a cor', 'Découvrir la couleur'),
+    href: '/#chromatic-black',
+  },
+  {
+    id: 'premium',
+    desktop: { src: '/chromatic-black/vhox-nylon-jacket.webp', width: 1254, height: 1254 },
+    mobile: { src: '/chromatic-black/vhox-nylon-jacket.webp', width: 1254, height: 1254 },
+    position: '50% 35%',
+    eyebrow: text('VHOX Premium · En desarrollo', 'VHOX Premium · In development', 'VHOX Premium · Em desenvolvimento', 'VHOX Premium · En développement'),
+    title: text('Hecho con calma.', 'Made without hurry.', 'Feito com calma.', 'Fait sans hâte.'),
+    support: text(
+      'Piezas con más tiempo de taller y detalles que se descubren de cerca.',
+      'Pieces with more time in the workshop and details found up close.',
+      'Peças com mais tempo de ateliê e detalhes que se descobrem de perto.',
+      'Des pièces avec plus de temps en atelier et des détails qui se découvrent de près.',
+    ),
+    cta: text('Descubrir Premium', 'Discover Premium', 'Descobrir Premium', 'Découvrir Premium'),
+    href: '/collections/#premium',
+  },
+]
+
+// Images for the "keep exploring" tiles, in the order of maisonCopy.nextSteps.
+export const nextStepImages = [
+  '/chromatic-black/vhox-textured-black-tee.webp',
+  '/chromatic-black/vhox-purple-detail.webp',
+  '/chromatic-black/vhox-campaign-brutalist.webp',
+  '/chromatic-black/vhox-black-cherry-tee.webp',
+]
