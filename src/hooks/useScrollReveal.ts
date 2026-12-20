@@ -1,10 +1,8 @@
 import { useEffect } from 'react'
 
 const revealTargets = [
-  '.mx-figures__title', '.mx-figures__list > div', '.mx-head', '.mx-pieces__panel',
-  '.mx-chromatic__lead', '.mx-chromatic__copy', '.mx-chromatic__tones li',
-  '.mx-garments__track', '.mx-premium__wide', '.mx-premium__copy', '.mx-premium__tall',
-  '.mx-presents__inner', '.mx-next h2', '.mx-next li',
+  '.mx-presents__inner', '.mx-explore__head', '.mx-explore__card', '.mx-lineup__head',
+  '.mx-lineup__tile', '.mx-faq h2', '.mx-faq details', '.inner-circle__body',
 ].join(', ')
 
 // Sections rise and fade in as they enter the screen. Content stays visible

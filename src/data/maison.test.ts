@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { locales } from '../i18n/translations'
-import { maisonCopy, maisonSections, nextStepImages, stageCopy, stageSlides } from './maison'
+import { exploreCards, layoutCopy, maisonCopy, stageCopy, stageSlides } from './maison'
 
 type Localized = Record<string, string>
 
@@ -14,6 +14,8 @@ function localizedEntries(): Array<[string, Localized]> {
     }
   }
   for (const [key, value] of Object.entries(stageCopy)) entries.push([`stage.${key}`, value])
+  for (const [key, value] of Object.entries(layoutCopy)) entries.push([`layout.${key}`, value])
+  exploreCards.forEach((card, index) => { entries.push([`explore[${index}].title`, card.title]); entries.push([`explore[${index}].body`, card.body]) })
   stageSlides.forEach((slide, index) => {
     for (const field of ['eyebrow', 'title', 'support', 'cta'] as const) entries.push([`slide[${index}].${field}`, slide[field]])
   })
@@ -37,16 +39,15 @@ describe('maison copy', () => {
     }
   })
 
-  it('has a label for every section tab', () => {
-    for (const section of maisonSections) expect(maisonCopy[section.key]).toBeDefined()
-  })
 
   it('keeps the first stage slide on the preloaded hero images', () => {
     expect(stageSlides[0].desktop.src).toBe('/chromatic-black/vhox-drop-001-family.webp')
     expect(stageSlides[0].mobile.src).toBe('/chromatic-black/vhox-campaign-brutalist.webp')
   })
 
-  it('has one image for every next-step tile', () => {
-    expect(nextStepImages).toHaveLength(maisonCopy.nextSteps.length)
+  it('has three explore cards with their own anchors', () => {
+    expect(exploreCards).toHaveLength(3)
+    expect(new Set(exploreCards.map(card => card.id)).size).toBe(3)
+    expect(exploreCards.map(card => card.id)).toContain('chromatic-black')
   })
 })

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useCart } from '../cart/useCart'
 import { isProductPurchasable, productPath, products } from '../data/products'
-import { maisonCopy } from '../data/maison'
+import { layoutCopy, maisonCopy } from '../data/maison'
 import { useLocale } from '../i18n/useLocale'
 import { BagIcon } from './BagIcon'
 import { BrandMark } from './BrandMark'
@@ -76,10 +76,16 @@ export function MaisonHeader({ overlay }: MaisonHeaderProps) {
 
   return (
     <header className={`mx-header${solid ? ' mx-header--solid' : ''}${open ? ' mx-header--open' : ''}`}>
-      <p className="mx-header__announcement">
-        <span>{copy.announcement[locale]}</span>
-        <a href="/#inner-circle">{copy.announcementLink[locale]}</a>
-      </p>
+      <div className="mx-header__utility">
+        <nav aria-label={layoutCopy.utilityLabel[locale]}>
+          <a href="/#inner-circle">{copy.navInner[locale]}</a>
+          <a href="/journal/">{copy.navJournal[locale]}</a>
+          <a href="/#faq">{layoutCopy.utilityFaq[locale]}</a>
+          <a href="mailto:contact@vhoxwrld.com">{layoutCopy.utilityContact[locale]}</a>
+          <a href="/policies.html">{copy.menuPolicies[locale]}</a>
+        </nav>
+        <p>{copy.heroStatus[locale]}</p>
+      </div>
 
       <div className="mx-header__bar">
         <div className="mx-header__start">
@@ -95,11 +101,6 @@ export function MaisonHeader({ overlay }: MaisonHeaderProps) {
             <span className="mx-header__burger" aria-hidden="true"><i /><i /></span>
             <span className="mx-header__toggle-label">{open ? copy.menuClose[locale] : t('nav.menuLabel')}</span>
           </button>
-          <nav className="mx-header__links" aria-label={t('nav.primary')}>
-            <a href="/collections/">{copy.navCollection[locale]}</a>
-            <a href="/#chromatic-black">{copy.navChromatic[locale]}</a>
-            <a href="/collections/#premium">{copy.navPremium[locale]}</a>
-          </nav>
         </div>
 
         <a className="mx-header__brand" href="/" aria-label={t('nav.homeLabel')} onClick={close}>
@@ -107,10 +108,6 @@ export function MaisonHeader({ overlay }: MaisonHeaderProps) {
         </a>
 
         <div className="mx-header__end">
-          <nav className="mx-header__links" aria-label={t('nav.journal')}>
-            <a href="/journal/">{copy.navJournal[locale]}</a>
-            <a href="/#inner-circle">{copy.navInner[locale]}</a>
-          </nav>
           {showBag && (
             <a className="mx-header__bag" href="/cart/" aria-label={totalQuantity === 1 ? t('bag.labelOne') : t('bag.label', { count: totalQuantity })}>
               <BagIcon />
