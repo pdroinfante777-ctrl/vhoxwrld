@@ -37,7 +37,12 @@ export function initializeAnalytics() {
   if (initialized || !consentGranted || !isValidMeasurementId(measurementId)) return false
   initialized = true
   window.dataLayer = window.dataLayer ?? []
-  window.gtag = (...args: unknown[]) => window.dataLayer?.push(args)
+  // gtag.js only reads the Arguments object of each call. An array built from
+  // rest parameters is ignored, so no config or event would ever reach GA4.
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments)
+  }
   window.gtag('js', new Date())
   window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
   window.gtag('config', measurementId, { send_page_view: false, allow_google_signals: false })

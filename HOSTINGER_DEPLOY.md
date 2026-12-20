@@ -44,8 +44,9 @@ All `VITE_*` values are public in the browser bundle. Never add private API toke
 
 ## Preview checklist
 
-- Homepage, `/collections/`, `/collections/bat/`, `/collections/rose/`, `/collections/void/`, `/journal/`, `/manifesto/`, `/cart/` and an unknown URL render correctly.
-- `/product/bat`, `/product/rose` and `/product/void` return a single permanent redirect to their `/collections/.../` canonical.
+- Homepage, `/collections/`, `/collections/signal-core-tee/`, `/collections/night-bloom-tee/`, `/collections/crystal-signal-tee/`, `/journal/`, `/manifesto/`, `/cart/` and an unknown URL render correctly.
+- `/product/signal-core-tee`, `/product/night-bloom-tee` and `/product/crystal-signal-tee` return a single permanent redirect to their `/collections/.../` canonical.
+- Former `/collections/bat|rose|void/` and `/product/bat|rose|void` paths return a single permanent redirect to `/collections/`.
 - Menu opens with a single logo, closes by link/overlay/Escape and traps keyboard focus.
 - Header hides while scrolling down and returns while scrolling up.
 - Material studies respond to keyboard/pointer controls and contain the digital-study disclaimer.
