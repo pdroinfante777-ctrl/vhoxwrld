@@ -1,11 +1,17 @@
 import { useEffect } from 'react'
-import { Navigation } from './components/Navigation'
-import { Footer } from './components/Footer'
-import { useReducedMotion } from './hooks/useReducedMotion'
-import { Hero } from './sections/Hero'
-import { EditorialSelection, EditorialStory, EditorialDetail, EditorialIdentity } from './sections/EditorialHome'
+import { MaisonHeader } from './components/MaisonHeader'
+import { MaisonFooter } from './components/MaisonFooter'
+import {
+  MaisonChromatic,
+  MaisonFigures,
+  MaisonGarments,
+  MaisonHero,
+  MaisonNextSteps,
+  MaisonPieces,
+  MaisonPremium,
+  MaisonSectionTabs,
+} from './sections/MaisonHome'
 import { InnerCircle } from './sections/InnerCircle'
-import { GarmentEditorials, PremiumEditorial } from './sections/GarmentEditorials'
 import { CartPage } from './pages/CartPage'
 import { ProductPage } from './pages/ProductPage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -44,8 +50,8 @@ function getRoute(): Route {
 
 function App() {
   const { t, locale } = useLocale()
-  const reducedMotion = useReducedMotion()
   const route = getRoute()
+  const isHome = route.type === 'home'
   const routeSlug = route.type === 'product' ? route.slug : ''
   const routedProduct = route.type === 'product' ? getProductBySlug(route.slug) : undefined
   const copy = seoCopy[locale]
@@ -98,7 +104,7 @@ function App() {
 
   return (
     <div className={`site-shell site-shell--${route.type}`}>
-      <Navigation reducedMotion={reducedMotion} />
+      <MaisonHeader overlay={isHome} />
       <main id="main-content">
         {route.type === 'home' && <HomePage />}
         {route.type === 'cart' && <CartPage />}
@@ -108,23 +114,24 @@ function App() {
         {route.type === 'product' && (routedProduct ? <ProductPage product={routedProduct} /> : <NotFoundPage />)}
         {route.type === 'not-found' && <NotFoundPage />}
       </main>
-      <Footer />
+      <MaisonFooter />
     </div>
   )
 }
 
 function HomePage() {
   return (
-    <>
-      <Hero />
-      <EditorialSelection />
-      <GarmentEditorials preview />
-      <PremiumEditorial />
-      <EditorialStory />
-      <EditorialDetail />
-      <EditorialIdentity />
+    <div className="mx">
+      <MaisonHero />
+      <MaisonSectionTabs />
+      <MaisonFigures />
+      <MaisonPieces />
+      <MaisonChromatic />
+      <MaisonGarments />
+      <MaisonPremium />
       <InnerCircle />
-    </>
+      <MaisonNextSteps />
+    </div>
   )
 }
 
