@@ -40,9 +40,8 @@
 .garment-jump-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; text-decoration: underline; text-underline-offset: .4rem; }
 .site-shell .seo-page--collections .seo-page__intro { grid-row: 2; }
 #collection-studies-title { scroll-margin-top: calc(var(--header-height) + 1rem); }
-.site-shell .editorial-hero h1 { margin-top: 0; }
-.site-shell .seo-section-heading, .site-shell .section-heading { grid-template-columns: minmax(0, 1fr); }
-.site-shell .seo-section-heading h2, .site-shell .section-heading h2 { grid-column: auto; }
+.site-shell .seo-section-heading { grid-template-columns: minmax(0, 1fr); }
+.site-shell .seo-section-heading h2 { grid-column: auto; }
 .site-shell .key-takeaways, .site-shell .article-toc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
 .site-shell .key-takeaways h2, .site-shell .article-toc h2 { grid-column: 1; font-size: clamp(1.8rem, 3.5vw, 3rem); line-height: 1.1; }
 .site-shell .key-takeaways ul, .site-shell .article-toc ol { margin-top: 0; }

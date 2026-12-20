@@ -204,9 +204,7 @@ ol {
   overflow: clip;
 }
 
-.site-shell > main,
-.site-header,
-.site-footer {
+.site-shell > main {
   min-width: 0;
 }
 
@@ -214,21 +212,6 @@ ol {
   position: relative;
   padding: clamp(6rem, 11vw, 10rem) var(--page-x);
   border-top: 1px solid var(--line);
-}
-
-.section-placeholder,
-.section-fallback {
-  min-height: inherit;
-  background: var(--color-ink);
-}
-
-.section-fallback {
-  display: grid;
-  place-items: center;
-  color: var(--color-silver);
-  font-size: var(--type-label-xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 @media (max-width: 48rem) {
