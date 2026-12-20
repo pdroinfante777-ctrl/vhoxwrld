@@ -2,15 +2,11 @@ import { useEffect } from 'react'
 import { MaisonHeader } from './components/MaisonHeader'
 import { MaisonFooter } from './components/MaisonFooter'
 import {
-  MaisonChromatic,
-  MaisonFigures,
-  MaisonGarments,
+  MaisonExplore,
+  MaisonFaq,
   MaisonHero,
-  MaisonNextSteps,
-  MaisonPieces,
-  MaisonPremium,
+  MaisonLineup,
   MaisonPresents,
-  MaisonSectionTabs,
 } from './sections/MaisonHome'
 import { useScrollReveal } from './hooks/useScrollReveal'
 import { InnerCircle } from './sections/InnerCircle'
@@ -131,14 +127,10 @@ function HomePage() {
     <div className="mx">
       <MaisonHero />
       <MaisonPresents />
-      <MaisonSectionTabs />
-      <MaisonFigures />
-      <MaisonPieces />
-      <MaisonChromatic />
-      <MaisonGarments />
-      <MaisonPremium />
+      <MaisonExplore />
+      <MaisonLineup />
+      <MaisonFaq />
       <InnerCircle />
-      <MaisonNextSteps />
     </div>
   )
 }
