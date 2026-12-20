@@ -17,9 +17,10 @@ function getInlineScriptHash(html, id) {
 const inlineScriptHashes = ['vhox-organization-schema', 'vhox-locale-gate'].map((id) => getInlineScriptHash(template, id))
 
 // Server render of each route, so crawlers, link previews and the first
-// paint get real content instead of an empty root. The client hydrates it
-// when the visitor's language matches PRERENDER_LOCALE (see src/main.tsx).
-const PRERENDER_LOCALE = 'en'
+// paint get real content instead of an empty root, in Spanish, the main
+// language. The client hydrates it unless the visitor saved another language
+// (see src/main.tsx and the vhox-locale-gate script in index.html).
+const PRERENDER_LOCALE = 'es'
 const memoryStorage = () => {
   const values = new Map()
   return { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: (key) => values.delete(key) }

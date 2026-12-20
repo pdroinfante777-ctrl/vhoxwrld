@@ -108,7 +108,7 @@ See [SEO_AUDIT.md](./SEO_AUDIT.md), [ASSET_GUIDE.md](./ASSET_GUIDE.md), [AUDIT_V
 ## Maison layout and prerendering (December 2026)
 
 - `src/components/MaisonHeader.tsx` and `MaisonFooter.tsx` frame every page; `src/sections/MaisonHome.tsx` holds the home sections; copy lives in `src/data/maison.ts` (ES, EN, PT, FR); styles in `src/styles/maison.css`.
-- `npm run build` also builds `src/entry-server.tsx` into `.ssr/` and `scripts/prerender-seo.mjs` writes each route's real HTML into `dist/**/index.html`, in English. Visitors who start in English hydrate that markup; others get a fresh render in their language, and the inline `vhox-locale-gate` script keeps the English markup hidden from them until it is ready. Its CSP hash is added to `dist/.htaccess` at build time.
+- `npm run build` also builds `src/entry-server.tsx` into `.ssr/` and `scripts/prerender-seo.mjs` writes each route's real HTML into `dist/**/index.html`, in Spanish, the main language. Everyone starts in Spanish unless they chose another language in the selector (saved in `localStorage`); those visitors get a fresh render in their language, and the inline `vhox-locale-gate` script keeps the Spanish markup hidden from them until it is ready. Its CSP hash is added to `dist/.htaccess` at build time.
 - Campaign images are served as WebP; the JPEG originals stay in `public/chromatic-black/`. Social cards use `vhox-og-chromatic.jpg`.
 - `public/.htaccess` sets long caching for hashed JS and CSS, a month for fonts and images, `no-cache` for HTML, and compression for text files.
 

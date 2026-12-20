@@ -8,7 +8,7 @@ export function organizationSchema() {
     '@graph': [
       { '@type': 'Organization', '@id': `${canonicalUrl('/')}#organization`, name: 'VHOX', url: canonicalUrl('/'), logo: { '@type': 'ImageObject', url: officialLogo, width: 1254, height: 1254 }, email: 'contact@vhoxwrld.com', brand: { '@id': `${canonicalUrl('/')}#brand` } },
       { '@type': 'Brand', '@id': `${canonicalUrl('/')}#brand`, name: 'VHOX', logo: officialLogo, slogan: 'From a distance, black. Up close, VHOX.' },
-      { '@type': 'WebSite', '@id': `${canonicalUrl('/')}#website`, name: 'VHOX WRLD', url: canonicalUrl('/'), publisher: { '@id': `${canonicalUrl('/')}#organization` }, inLanguage: ['en', 'es', 'pt', 'fr'] },
+      { '@type': 'WebSite', '@id': `${canonicalUrl('/')}#website`, name: 'VHOX WRLD', url: canonicalUrl('/'), publisher: { '@id': `${canonicalUrl('/')}#organization` }, inLanguage: ['es', 'en', 'pt', 'fr'] },
     ],
   }
 }
