@@ -1,23 +1,29 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
-  plugins: [
-    react(),
-    {
-      name: 'vhox-google-site-verification',
-      transformIndexHtml() {
-        const verification = process.env.VITE_GOOGLE_SITE_VERIFICATION?.trim()
-        return verification
-          ? [{ tag: 'meta', attrs: { name: 'google-site-verification', content: verification }, injectTo: 'head' }]
-          : []
+export default defineConfig(({ mode }) => {
+  // loadEnv reads .env, .env.local and .env.[mode] as well as the process
+  // environment, so the token works locally and on Hostinger alike.
+  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  const verification = env.VITE_GOOGLE_SITE_VERIFICATION?.trim()
+
+  return {
+    plugins: [
+      react(),
+      {
+        name: 'vhox-google-site-verification',
+        transformIndexHtml() {
+          return verification
+            ? [{ tag: 'meta', attrs: { name: 'google-site-verification', content: verification }, injectTo: 'head' as const }]
+            : []
+        },
       },
+    ],
+    build: {
+      target: 'es2020',
+      cssCodeSplit: true,
+      sourcemap: false,
     },
-  ],
-  build: {
-    target: 'es2020',
-    cssCodeSplit: true,
-    sourcemap: false,
-  },
-  preview: { host: true },
+    preview: { host: true },
+  }
 })
